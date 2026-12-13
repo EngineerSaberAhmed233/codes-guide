@@ -1,6 +1,6 @@
 /* دليل الكودات الهندسية — service worker
    cache-first للـ app shell عشان التطبيق يفتح أوفلاين */
-var CACHE = 'codes-guide-v1';
+var CACHE = 'codes-guide-v2';
 var FILES = [
   './',
   './index.html',
