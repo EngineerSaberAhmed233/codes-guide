@@ -40,6 +40,11 @@
   }
   function remember(view, ch, itemId) { last = { view: view, ch: ch, item: itemId || null, at: Date.now() }; save(LS.last, last); }
 
+  var BANNER_TXT = "ده دليل تعليمي للمراجعة والفهم — مش بديل عن الكود الأصلي، ومينفعش يُستخدم للتصميم أو لإثبات مطابقة أي مشروع. القيم اتقرت من بنود محددة في الكود، مش مراجعة شاملة.";
+  function bannerHTML() {
+    return '<div class="cg-banner cg-banner-in" role="note"><span class="cg-banner-i" aria-hidden="true">!</span><p>' + esc(BANNER_TXT) + '</p></div>';
+  }
+
   function renderTabs() {
     $tabs.innerHTML = VIEWS.map(function (v) {
       var extra = '';
@@ -154,7 +159,7 @@
         items.map(function (it, k) { return itemHTML(it, k + 1); }).join('')
       : '<p class="empty">مفيش نتايج. جرّب كلمة تانية أو امسح البحث.</p>';
 
-    $main.innerHTML = head + resume + chips + guideHTML(state.ch) +
+    $main.innerHTML = bannerHTML() + head + resume + chips + guideHTML(state.ch) +
       '<div class="note-top">' + (q ? 'نتايج البحث في كل محاور ' + esc(c.name) + ' (' + items.length + ' بند)' :
         'المحور المفتوح: <b>' + esc(cur.ar) + '</b> — ' + items.length + ' بند. دوس على عنوان البند يفتح التفاصيل والرسم والصوت.') + '</div>' + body;
   }
@@ -199,7 +204,7 @@
 
   function compareView() {
     setAccent('#16202a');
-    $main.innerHTML = '<div class="note-top">مقارنة على مستوى البند، مش على مستوى الرقم. أي رقم هنا قيمة استرشادية — الكود الأصلي هو الحكم.</div>' +
+    $main.innerHTML = bannerHTML() + '<div class="note-top">مقارنة على مستوى البند، مش على مستوى الرقم. أي رقم هنا قيمة استرشادية — الكود الأصلي هو الحكم.</div>' +
       D.compare.map(function (r, i) {
         return '<section class="cmp"><h3>' + (i + 1) + '. ' + esc(r.topic) + '</h3><dl>' +
           '<div class="box ecp"><div class="k">المصري ECP</div><div class="v">' + esc(r.ecp) + '</div></div>' +
@@ -211,7 +216,7 @@
 
   function similarView() {
     setAccent('#16202a');
-    $main.innerHTML = '<div class="note-top">اللي بيتفق عليه التلاتة. لو فهمت دي، تقدر تقرا أي كود فيهم.</div>' +
+    $main.innerHTML = bannerHTML() + '<div class="note-top">اللي بيتفق عليه التلاتة. لو فهمت دي، تقدر تقرا أي كود فيهم.</div>' +
       '<div class="grid2">' + D.similar.map(function (s) {
         return '<section class="sim"><h3><i></i>' + esc(s.t) + '</h3><p>' + esc(s.body) + '</p></section>';
       }).join('') + '</div>';
@@ -220,16 +225,16 @@
   function favView() {
     setAccent('#8a4b08');
     if (!favs.length) {
-      $main.innerHTML = '<div class="note-top">مفيش مفضلة لسه. دوس ☆ جنب أي بند يتحفظ هنا، ويفضل محفوظ على جهازك.</div>';
+      $main.innerHTML = bannerHTML() + '<div class="note-top">مفيش مفضلة لسه. دوس ☆ جنب أي بند يتحفظ هنا، ويفضل محفوظ على جهازك.</div>';
       return;
     }
-    $main.innerHTML = '<div class="note-top">المفضلة عندك: <b>' + favs.length + '</b> بند. محفوظة على الجهاز وبتشتغل أوفلاين.</div>' +
+    $main.innerHTML = bannerHTML() + '<div class="note-top">المفضلة عندك: <b>' + favs.length + '</b> بند. محفوظة على الجهاز وبتشتغل أوفلاين.</div>' +
       favs.map(function (id) { var it = itemById(id); return it ? itemHTML(it, favs.indexOf(id) + 1) : ''; }).join('');
   }
 
   function calcView() {
     setAccent('#1f3a93');
-    $main.innerHTML = (window.CALC ? window.CALC.html() : '');
+    $main.innerHTML = bannerHTML() + (window.CALC ? window.CALC.html() : '');
     if (window.CALC) window.CALC.bind($main);
   }
 
