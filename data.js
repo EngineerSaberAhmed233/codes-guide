@@ -2,7 +2,7 @@ window.DATA = {
  "app": {
   "title": "دليل الكودات الهندسية",
   "subtitle": "مصري · أمريكي · خليجي — مقارنة عملية للمنشآت المدنية",
-  "version": "v3.1 · 13 ديسمبر 2026",
+  "version": "v3.2 · 13 ديسمبر 2026",
   "owner": "الباشمهندس صابر",
   "disclaimer": "ده دليل تعليمي يشرح ويقارن، مش بديل عن الكود الأصلي. أي رقم مكتوب جنبه «قيمة استرشادية» لازم تتأكد منه من الإصدار المعتمد قبل ما تستخدمه في تصميم أو تنفيذ حقيقي."
  },
@@ -245,15 +245,15 @@ window.DATA = {
    "ch": "conc",
    "t": "أقل نسبة تسليح للانحناء",
    "te": "Minimum flexural reinforcement",
-   "en": "The code requires a minimum amount of tension reinforcement in beams and slabs so that a section does not fail brittlely the moment it cracks, and it also caps the maximum steel so the section stays ductile. The commonly quoted Egyptian expression is As,min = 0.225 sqrt(fcu/fy) b d, with an absolute minimum per metre of width.",
-   "ar": "الكود بيشترط حد أدنى لتسليح الشد في الكمرات والبلاطات عشان القطاع ما يفشلش فجأة أول ما يتشرخ، وبيحدد كمان حد أقصى للنسبة عشان القطاع يفضل مطيل. التعبير الشائع في المراجع المصرية As,min = 0.225 √(fcu/fy) · b · d، مع حد أدنى مطلق للمتر الطولي.",
+   "en": "Minimum tension steel is set by mu_min = 0.225 sqrt(fcu)/fy, and never less than 1.1/fy (Eq. 4-9). On top of that the code gives absolute minimums: with ordinary mild steel the steel area may not be less than 0.25% of the actual concrete area; with high-strength steel it may not be less than 0.15% of that area when fcu is 30 or less, and not less than 0.18% when fcu is 40 or more, interpolating between. The calculated steel may not be raised above the minimum by more than 30%.",
+   "ar": "أقل نسبة تسليح للشد μmin = 0.225 √(fcu)/fy، وبحد أدنى 1.1/fy (معادلة 4-9). وفوق كده الكود بيعطي حد أدنى مطلق: مع الصلب الطري العادي مساحة التسليح ما تقلش عن 0.25% من مساحة القطاع الخرساني الفعلي؛ ومع الصلب عالي المقاومة ما تقلش عن 0.15% لما fcu ≤ 30، ولا تقل عن 0.18% لما fcu ≥ 40، وبت interpolation بينهم. والتسليح المحسوب ما يزيدش عن الحد الأدنى بأكثر من 30%.",
    "svg": "minreinf",
    "tips": [
     "الحد الأدنى مش رفاهية: كمرة مسلحة بأقل من اللازم بتتشرخ وتنهار في نفس اللحظة من غير إنذار.",
     "لو حساباتك طلعت تسليح أقل من الحد الأدنى، القطاع أكبر من اللازم أو الخرسانة رتبتها عالية — راجع العمق الأول."
    ],
-   "src": "ECP 203-2025 — الباب الرابع (حدود التسليح للانحناء). الرقم المذكور شائع في المراجع المصرية لكن البند نفسه لم يتم التحقق منه في هذه النسخة — محتاج تأكيد من الكود الأصلي",
-   "conf": "c"
+   "src": "ECP 203-2025 — 4-2-1-2-ج (الحد الأدنى لصلب التسليح) معادلة 4-9 والنسب المئوية للصلب الطري وعالي المقاومة",
+   "conf": "v"
   },
   {
    "id": "ecp-8",
@@ -350,6 +350,38 @@ window.DATA = {
    ],
    "src": "ECP 203-2025 — باب التنفيذ (شروط الصب والفك والمعالجة) وباب ضبط الجودة",
    "conf": "p"
+  },
+  {
+   "id": "ecp-14",
+   "code": "ecp",
+   "ch": "conc",
+   "t": "أقصى نسبة تسليح وإعادة توزيع العزوم",
+   "te": "Maximum steel ratio and moment redistribution",
+   "en": "For a singly reinforced section the code caps the steel so the section stays ductile: Rmax and mu_max depend on the steel grade. Without redistribution, Table 4-1 gives Rmax 0.214 and mu_max 8.56e-4 fcu for B240, 0.189 and 4.36e-4 for B400, and 0.176 and 3.19e-4 for B500. With 10% redistribution, Table 4-2 gives 0.180 and 6.85e-4, 0.150 and 3.29e-4, and 0.137 and 2.38e-4. The lever arm may not exceed 0.95 d, and a/d may not be less than 0.1. Redistribution is allowed only when the sum of the negative moments at a support is at least half the moment My.",
+   "ar": "في القطاع المسلح تسليح شد فقط، الكود بيحدد سقف للتسليح عشان القطاع يفضل مطيل: Rmax وμmax بيتوقفوا على رتبة الصلب. من غير إعادة توزيع، جدول 4-1 بيعطي B240 → 0.214 و8.56×10⁻⁴ fcu، وB400 → 0.189 و4.36×10⁻⁴، وB500 → 0.176 و3.19×10⁻⁴. ومع إعادة توزيع 10%، جدول 4-2 بيعطي 0.180 و6.85×10⁻⁴، و0.150 و3.29×10⁻⁴، و0.137 و2.38×10⁻⁴. وذراع العزم ما يزيدش عن 0.95d، والنسبة a/d ما تقلش عن 0.1. وإعادة التوزيع مسموحة بشرط إن مجموع العزوم السالبة عند الركيزة لا يقل عن نصف العزم My.",
+   "svg": "minreinf",
+   "tips": [
+    "لو حساباتك طلبت تسليح أكتر من μmax، الحل مش زيادة حديد: كبّر العمق أو ارفع الرتبة أو استخدم تسليح ضغط.",
+    "إعادة توزيع العزوم مش رفاهية حسابية — الكود بيربطها بشرط الاتزان والتشكل والتشرخ، ولو الشرط مش متحقق ترجع للجدول 4-1."
+   ],
+   "src": "ECP 203-2025 — 4-2-1-2-4 (أقصى نسبة صلب) وجدول 4-1 وجدول 4-2، مع شروط إعادة توزيع العزوم في نفس البند",
+   "conf": "v"
+  },
+  {
+   "id": "ecp-15",
+   "code": "ecp",
+   "ch": "conc",
+   "t": "الأعمدة: نسب التسليح والكانات",
+   "te": "Columns: steel ratios and ties",
+   "en": "Longitudinal steel in a column may not be less than 1% and not more than 6% of the net concrete area. The yield strength used for longitudinal bars may not exceed 420 N/mm2. Ties are at least 8 mm diameter, with spacing between 80 and 300 mm, and the confinement ratio mu_sp may not be less than 0.36 (fcu/fyp)(Ac/Ak - 1). A section under small eccentricity may be designed for Pu not more than 0.04 fcu Ac, with a minimum eccentricity of 0.05 t or 20 mm, whichever is larger.",
+   "ar": "التسليح الطولي في العمود ما يقلش عن 1% ولا يزيد على 6% من مساحة القطاع الخرساني الصافي. وإجهاد خضوع التسليح الطولي المستخدم ما يزيدش عن 420 ن/مم². والكانات قطرها 8 مم على الأقل، والمسافة بينها من 80 إلى 300 مم، ونسبة التحزيز μsp ما تقلش عن 0.36 (fcu/fyp)(Ac/Ak − 1). والقطاع اللي عليه لامركزية صغيرة بيتصمم لحمل Pu لا يزيد على 0.04 fcu·Ac، وبلامركزية لا تقل عن 0.05t أو 20 مم أيهما أكبر.",
+   "svg": "rebar",
+   "tips": [
+    "نسبة 1% حد أدنى حتى لو الحساب طلب أقل — العمود بيتحمل عزوم مش محسوبة (رياح، زلزال، لامركزية تنفيذ).",
+    "6% حد أقصى عملياً مش theoretical: فوقها الزحمة في القطاع بتمنع الصب السليم وتخلي الكانات مش قادرة تمسك الحديد."
+   ],
+   "src": "ECP 203-2025 — 4-2-1-6-1 (نسب التسليح الطولي والكانات في الأعمدة) معادلات 4-12، و4-2-1-3-1 (اللامركزية الصغرى)",
+   "conf": "v"
   },
   {
    "id": "ecp-f1",
