@@ -2,7 +2,7 @@ window.DATA = {
  "app": {
   "title": "دليل الكودات الهندسية",
   "subtitle": "مصري · أمريكي · خليجي — مقارنة عملية للمنشآت المدنية",
-  "version": "v3 · 13 ديسمبر 2026",
+  "version": "v3.1 · 13 ديسمبر 2026",
   "owner": "الباشمهندس صابر",
   "disclaimer": "ده دليل تعليمي يشرح ويقارن، مش بديل عن الكود الأصلي. أي رقم مكتوب جنبه «قيمة استرشادية» لازم تتأكد منه من الإصدار المعتمد قبل ما تستخدمه في تصميم أو تنفيذ حقيقي."
  },
@@ -32,7 +32,7 @@ window.DATA = {
     {
      "code": "ECP 202-2001",
      "title": "ميكانيكا التربة وتصميم وتنفيذ الأساسات",
-     "note": "أجزاء من 202/1 لحد 202/6."
+     "note": "ستة أجزاء: 202/1 دراسة الموقع، 202/2 الاختبارات المعملية، 202/3 الأساسات الضحلة، وبعدها العميقة والديناميكية. أرقام عوامل الأمان والهبوط في التطبيق مراجعة على الجزء الثالث (بنود 3/2/6)."
     },
     {
      "code": "ECP 205-2001 / 2007",
@@ -1075,16 +1075,16 @@ window.DATA = {
    "id": "ecp-s3",
    "code": "ecp",
    "ch": "soil",
-   "t": "الأساسات السطحية",
-   "te": "Shallow foundations",
-   "en": "Isolated, combined and raft foundations are designed so that contact pressure stays below the allowable bearing capacity and the footing itself resists bending, punching and one-way shear.",
-   "ar": "القواعد المنفصلة والمشتركة واللبشة بتتصمم بحيث ضغط التلامس يفضل أقل من قدرة التحمل المسموحة، والقاعدة نفسها تقاوم الانحناء والقص الثاقب والقص في اتجاه واحد. يعني فيه تصميمين: تصميم التربة وتصميم الخرسانة.",
+   "t": "الأساسات السطحية وعمق التأسيس",
+   "te": "Shallow foundations and founding depth",
+   "en": "Shallow foundations are isolated, combined, strip or raft. Design has two parts: the soil must be safe against bearing failure and settlement, and the foundation itself must resist bending, one-way shear and punching. The code sets a minimum founding depth of 0.8 m below the final ground level, less only in sound rock or for small temporary structures such as fences and guard rooms, and the depth is increased where volume change of the soil is expected.",
+   "ar": "الأساسات السطحية هي المنفصلة والمشتركة والشريطية واللبشة. والتصميم فيها جزئين: التربة لازم تكون آمنة ضد فشل التحمل والهبوط، والقاعدة نفسها تقاوم الانحناء والقص في اتجاه واحد والقص الثاقب. والكود بيحدد عمق تأسيس لا يقل عن 0.8 متر تحت منسوب الأرض النهائي، ويقل عن كده فقط في الصخر السليم أو للمباني الصغيرة المؤقتة زي الأسوار وغرف العراسة، ويزيد العمق لو متوقع تغير حجمي في التربة.",
    "svg": "footing",
    "tips": [
     "أشهر خطأ في الموقع: قاعدة بدون خرسانة عادية نظافة، فيختلط الطمي بالخرسانة ويقل الغطاء."
    ],
-   "src": "ECP 202-2001 — الأساسات السطحية + ECP 203-2020 تصميم القواعد",
-   "conf": "p"
+   "src": "ECP 202-2001 — الجزء 3 (الأساسات الضحلة): 3/2/1 تعريفات و 3/2/6/1 العمق الأدنى للتأسيس (0.8 م)",
+   "conf": "v"
   },
   {
    "id": "ecp-s4",
@@ -1120,15 +1120,31 @@ window.DATA = {
    "id": "ecp-s6",
    "code": "ecp",
    "ch": "soil",
-   "t": "الهبوط المسموح",
+   "t": "الهبوط المسموح: الأرقام من الكود",
    "te": "Allowable settlement",
-   "en": "The design checks total and differential settlement, not just bearing capacity: a foundation can be strong enough and still crack the building above it.",
-   "ar": "التصميم بيتحقق من الهبوط الكلي والهبوط المتفاوت، مش بس من قدرة التحمل. أساس قوي كفاية لكنه بيهبط متفاوت بيعمل شروخ في المبنى اللي فوقه، والمشكلة بتظهر بعد سنتين مش في يوم التسليم.",
+   "en": "Total settlement limits, Table 3-4: clayey soil 100-150 mm, sandy soil 70-100 mm, taking the larger value for larger or more rigid buildings. Differential settlement is limited by angular distortion, Table 3-5: 1/750 where machinery is sensitive, 1/600 for cracking of non-reinforced concrete frames, 1/500 for ordinary buildings that must show no wall cracks, 1/300 for framed buildings with visible cracks, 1/150 for large cracks in load-bearing masonry. For a preliminary estimate the differential settlement may be taken as 50% of the maximum total settlement.",
+   "ar": "حدود الهبوط الكلي في جدول 3-4: تربة طينية 100-150 مم، وتربة رملية 70-100 مم، وتؤخذ القيمة الأكبر للمباني الأكبر أو الأجسأ. والهبوط المتفاوت بيتحدد بزاوية الدوران في جدول 3-5: 1/750 لو فيه ماكينات حساسة، 1/600 لشروخ في إطارات خرسانة غير مسلحة، 1/500 للمنشآت العادية اللي المفروض ما يبقاش فيها شروخ في الحوائط، 1/300 لشروخ في حوائط مبانٍ هيكلية، 1/150 لشروخ كبيرة في حوائط حاملة. وفي التقدير المبدئي ممكن ناخد الهبوط المتفاوت 50% من أقصى هبوط كلي.",
    "svg": "settlement",
    "tips": [
     "مبنى ملاصق لمبنى أقدم: هبوط الجار مش مسؤوليتك القانونية بس هو اللي بيوقعك في مشكلة. راجع التربة قبل الحفر."
    ],
-   "src": "ECP 202-2001 — حدود الهبوط المسموح",
+   "src": "ECP 202-2001 — الجزء 3: 3/2/6/6 (أ) الهبوط الكلي وجدول 3-4، و(ب) الهبوط المتفاوت وجدول 3-5",
+   "conf": "v"
+  },
+  {
+   "id": "ecp-s7",
+   "code": "ecp",
+   "ch": "soil",
+   "t": "عوامل الأمان: التحمل والانزلاق والطفو",
+   "te": "Safety factors: bearing, sliding, uplift",
+   "en": "The code gives the safety factors by loading case: 1 permanent, 2 non-permanent, 3 rare. Against bearing failure Fb = Rb/R is 2.5, 2.0 and 1.8 (Table 3-3). Against sliding Fs = (Hs + Ep)/(Ea + H) is 1.5, 1.3 and 1.15 (Table 3-2), with Hs = Q tan delta + A c_w and delta = 2/3 phi. Against uplift the factor is 1.3, 1.2 and 1.10 (Table 3-1), increased by 0.2 when side friction is counted. Overturning is checked by keeping the resultant inside the core of the base.",
+   "ar": "الكود بيعطي عوامل الأمان حسب حالة التحميل: 1 دائم، 2 غير دائم، 3 نادر. ضد فشل التربة Fb = Rb/R: 2.5 و2.0 و1.8 (جدول 3-3). وضد الانزلاق Fs = (Hs + Ep)/(Ea + H): 1.5 و1.3 و1.15 (جدول 3-2)، مع Hs = Q tanδ + A·c_w و δ = 2/3 φ. وضد الطفو: 1.3 و1.2 و1.10 (جدول 3-1)، وتزيد 0.2 لو حسبت احتكاك الجوانب. والانقلاب بيتحقق منه ببقاء محصلة القوى داخل قلب مساحة القاعدة.",
+   "svg": "footing",
+   "tips": [
+    "عامل الأمان مش رقم واحد: الكود بيفرّق بين حالة التحميل الدائمة والنادرة، والحالة النادرة (زلزال مثلاً) بتاخد عامل أقل.",
+    "لو حسبت احتكاك جوانب القاعدة في مقاومة الطفو، الكود بيطلب زيادة 0.2 في عامل الأمان — كتير بيتنسى."
+   ],
+   "src": "ECP 202-2001 — الجزء 3: 3/2/6/2 الانقلاب، 3/2/6/3 الطفو وجدول 3-1، 3/2/6/4 الانزلاق وجدول 3-2، 3/2/6/5 فشل التربة وجدول 3-3",
    "conf": "v"
   },
   {

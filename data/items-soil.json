@@ -1,223 +1,273 @@
 [
-  {
-    "id": "ecp-s1",
-    "code": "ecp",
-    "ch": "soil",
-    "t": "الكود ده بيغطي إيه",
-    "te": "Scope of ECP 202",
-    "en": "ECP 202 covers soil mechanics and the design and execution of foundations, published in parts from site investigation and lab testing to shallow and deep foundations and foundations under dynamic loads.",
-    "ar": "الكود المصري 202 بيغطي ميكانيكا التربة وتصميم وتنفيذ الأساسات، ونازل أجزاء: الجزء الأول دراسة الموقع، والتاني الاختبارات المعملية، وبعده الأساسات السطحية والعميقة، وجزء مخصوص للأساسات المعرضة للاهتزازات والأحمال الديناميكية.",
-    "svg": "borehole",
-    "tips": ["الأحمال نفسها مش هنا — دي في الكود 201. يعني أساسك بيتصمم من كودين مع بعض."],
-    "src": "ECP 202-2001 — الأجزاء 202/1 إلى 202/6",
-    "conf": "p"
-  },
-  {
-    "id": "ecp-s2",
-    "code": "ecp",
-    "ch": "soil",
-    "t": "جسة التربة قبل أي تصميم",
-    "te": "Site investigation",
-    "en": "The code requires a site investigation before design: boreholes, sampling, in-situ tests and a geotechnical report that gives the bearing capacity and the expected settlement.",
-    "ar": "قبل أي تصميم لازم دراسة موقع: جسات، وعينات، واختبارات في الموقع، وتقرير جيوتقني بيطلع منه قدرة التحمل المتاحة والهبوط المتوقع ومنسوب المياه الجوفية. من غير التقرير ده المصمم بيبقى بيخمن.",
-    "svg": "borehole",
-    "tips": ["مقاول بيبدأ حفر قبل تقرير التربة = مخاطرة بحساب صفر. في مصر كتير من مشاريع الأفراد بتشتغل بالتقدير، وده سبب شروخ الجيران."],
-    "src": "ECP 202-2001 — الجزء 202/1 (دراسة الموقع)",
-    "conf": "v"
-  },
-  {
-    "id": "ecp-s3",
-    "code": "ecp",
-    "ch": "soil",
-    "t": "الأساسات السطحية",
-    "te": "Shallow foundations",
-    "en": "Isolated, combined and raft foundations are designed so that contact pressure stays below the allowable bearing capacity and the footing itself resists bending, punching and one-way shear.",
-    "ar": "القواعد المنفصلة والمشتركة واللبشة بتتصمم بحيث ضغط التلامس يفضل أقل من قدرة التحمل المسموحة، والقاعدة نفسها تقاوم الانحناء والقص الثاقب والقص في اتجاه واحد. يعني فيه تصميمين: تصميم التربة وتصميم الخرسانة.",
-    "svg": "footing",
-    "tips": ["أشهر خطأ في الموقع: قاعدة بدون خرسانة عادية نظافة، فيختلط الطمي بالخرسانة ويقل الغطاء."],
-    "src": "ECP 202-2001 — الأساسات السطحية + ECP 203-2020 تصميم القواعد",
-    "conf": "p"
-  },
-  {
-    "id": "ecp-s4",
-    "code": "ecp",
-    "ch": "soil",
-    "t": "الأساسات العميقة",
-    "te": "Deep foundations",
-    "en": "Pile capacity is the sum of skin friction along the shaft and end bearing at the base, and it must be confirmed by a load test on a working pile or a test pile.",
-    "ar": "قدرة تحمل الخازوق = احتكاك الجلد على طول الساق + مقاومة القاعدة. الرقم النظري من التقرير الجيوتقني، والتأكيد من اختبار تحميل على خازوق اختباري أو خازوق شغال. الكود بيلزم باختبار قبل ما تعتمد الرقم.",
-    "svg": "pile",
-    "tips": ["في مصر الخوازيق الدرافيل شائعة في الكباري والمباني العالية. لو المقاول بيقول «التربة حلوة» من غير اختبار، اطلب الاختبار."],
-    "src": "ECP 202-2001 — الأساسات العميقة واختبارات التحميل",
-    "conf": "v"
-  },
-  {
-    "id": "ecp-s5",
-    "code": "ecp",
-    "ch": "soil",
-    "t": "الأحمال وتوليفاتها",
-    "te": "Loads and combinations",
-    "en": "ECP 201 defines dead, live, wind and seismic loads and the combinations used in design, with separate chapters for wind and earthquake forces on buildings.",
-    "ar": "الكود 201 هو اللي بيحدد الأحمال الميتة والحية والرياح والزلازل وتوليفاتها. فيه فصل للرياح (فصل 7) وفصل للزلازل (فصل 8) مبني على يوروكود 8. أي رقم حمل في تصميمك لازم يترجع للكود ده، مش للتقدير.",
-    "svg": "loads",
-    "tips": ["الحمل الحي للسلالم والبلكونات في الكود أعلى من الغرف. مقاول بيحسب كل حاجة 200 كجم/م² بيعمل خطر حقيقي في السلالم."],
-    "src": "ECP 201-2012 — الفصول 3 إلى 8",
-    "conf": "v"
-  },
-  {
-    "id": "ecp-s6",
-    "code": "ecp",
-    "ch": "soil",
-    "t": "الهبوط المسموح",
-    "te": "Allowable settlement",
-    "en": "The design checks total and differential settlement, not just bearing capacity: a foundation can be strong enough and still crack the building above it.",
-    "ar": "التصميم بيتحقق من الهبوط الكلي والهبوط المتفاوت، مش بس من قدرة التحمل. أساس قوي كفاية لكنه بيهبط متفاوت بيعمل شروخ في المبنى اللي فوقه، والمشكلة بتظهر بعد سنتين مش في يوم التسليم.",
-    "svg": "settlement",
-    "tips": ["مبنى ملاصق لمبنى أقدم: هبوط الجار مش مسؤوليتك القانونية بس هو اللي بيوقعك في مشكلة. راجع التربة قبل الحفر."],
-    "src": "ECP 202-2001 — حدود الهبوط المسموح",
-    "conf": "v"
-  },
-  {
-    "id": "us-s1",
-    "code": "us",
-    "ch": "soil",
-    "t": "الأحمال: ASCE 7",
-    "te": "Loads in ASCE 7",
-    "en": "ASCE 7-22 sets dead, live, wind, seismic and snow loads and the load combinations; the concrete or steel material code then designs the member for those effects.",
-    "ar": "ASCE 7-22 هو مصدر الأحمال في النظام الأمريكي: ميتة، حية، رياح، زلازل، ثلج، وتوليفاتها. بعد كده كود المادة (ACI للخرسانة أو AISC للحديد) بيصمم العضو على الأثر ده. الفصل بين الأحمال والمادة هو أهم فرق تنظيمي عن الكود المصري.",
-    "svg": "loads",
-    "tips": ["في المشاريع الدولية اللي بتمشي على IBC، ASCE 7 هو اللي بيحدد فئة المخاطر الزلزالية، مش ACI."],
-    "src": "ASCE 7-22 — Chapters 1–4 (loads and combinations)",
-    "conf": "p"
-  },
-  {
-    "id": "us-s2",
-    "code": "us",
-    "ch": "soil",
-    "t": "تقرير جيوتقني إلزامي",
-    "te": "Geotechnical report",
-    "en": "The building code requires a geotechnical investigation for most structures, and the foundation design must follow its recommended bearing capacity and settlement limits.",
-    "ar": "الكود بيلزم بتقرير جيوتقني لمعظم المنشآت، وتصميم الأساسات لازم يمشي على قدرة التحمل وحدود الهبوط اللي التقرير بيوصي بيها. المهندس الإنشائي مش بيحدد قدرة تحمل التربة بنفسه.",
-    "svg": "borehole",
-    "tips": ["SPT وCPT هما الاختبارين اللي هتشوفهم في أغلب التقارير الأمريكية. الرقم N مش قدرة تحمل، هو مؤشر بتتحول بعدين."],
-    "src": "IBC Chapter 18 + ASTM D1586 (SPT)",
-    "conf": "p"
-  },
-  {
-    "id": "us-s3",
-    "code": "us",
-    "ch": "soil",
-    "t": "تصميم القواعد",
-    "te": "Footing design",
-    "en": "ACI 318 Chapter 13 covers footings: the footing depth is set by one-way and two-way shear, then flexural steel is designed for the bending moments from soil pressure.",
-    "ar": "الفصل 13 في ACI 318 هو اللي بيحكم تصميم القواعد. العمق بيتحدد من القص في اتجاه واحد والقص الثاقب (punching)، وبعدين الحديد بيتصمم على عزوم ضغط التربة. القص الثاقب هو اللي بيحكم سمك القاعدة في أغلب الحالات.",
-    "svg": "footing",
-    "tips": ["قاعدة سمكها قليل بتفشل قص ثاقب قبل ما تنحني — وده فشل مفاجئ بدون أي تحذير."],
-    "src": "ACI CODE-318-25 — Chapter 13 (Foundations)",
-    "conf": "p"
-  },
-  {
-    "id": "us-s4",
-    "code": "us",
-    "ch": "soil",
-    "t": "الخوازيق",
-    "te": "Deep foundations",
-    "en": "Pile design combines the structural capacity of the pile section with the geotechnical capacity from the soil report, and a static load test verifies the geotechnical number.",
-    "ar": "تصميم الخازوق بيجمع حاجتين: مقاومة المقطع الإنشائي (خرسانة وحديد) ومقاومة التربة (جلد + قاعدة) من تقرير التربة. اختبار التحميل الساكن هو اللي بيأكد رقم التربة، والكود بيلزم بيه في المشاريع الكبيرة.",
-    "svg": "pile",
-    "tips": ["خازوق أطول مش دايمًا أقوى. في التربة الضعيفة العميقة، الجلد هو اللي بيشيل، وزيادة الطول بتزيد التكلفة بدون فايدة."],
-    "src": "IBC Chapter 18 + ACI 318 Chapter 13",
-    "conf": "v"
-  },
-  {
-    "id": "us-s5",
-    "code": "us",
-    "ch": "soil",
-    "t": "توليفات الأحمال",
-    "te": "Load combinations",
-    "en": "A basic strength combination is 1.2 dead plus 1.6 live, with separate combinations for wind and earthquake where the wind or seismic load is multiplied by its factor and combined with dead load.",
-    "ar": "أشهر توليفة مقاومة 1.2 ميت + 1.6 حي. الرياح والزلازل ليهم توليفات خاصة بيخش فيها الحمل الجانبي بمعامله مع الحمل الميت، ومعامل الحمل الميت بيقل لما يكون الحمل الجانبي هو اللي بيحكم (لأن وزن المبنى نفسه بيقاوم الانقلاب).",
-    "svg": "loads",
-    "tips": ["الطالب بينسى إن معامل الحمل الميت بيتغير في توليفات الرياح والزلازل. الفرق بيوصل 10% في التصميم."],
-    "src": "ASCE 7-22 — Chapter 2 (combinations)",
-    "conf": "v"
-  },
-  {
-    "id": "us-s6",
-    "code": "us",
-    "ch": "soil",
-    "t": "الهبوط المسموح",
-    "te": "Settlement limits",
-    "en": "Settlement limits are set by the geotechnical engineer and the structural designer together: the structure's tolerance, not the soil alone, decides what settlement is acceptable.",
-    "ar": "حدود الهبوط بيتفق عليها مهندس التربة والمهندس الإنشائي مع بعض. اللي بيحدد الهبوط المقبول هو تحمل المنشأ نفسه للهبوط المتفاوت، مش التربة لوحدها. مبني حساس للتشقق بيحتاج حدود أضيق من مستودع.",
-    "svg": "settlement",
-    "tips": ["في المشاريع الكبيرة بيتعمل تحليل هبوط متفاوت بين الأعمدة، مش رقم واحد للمبنى كله."],
-    "src": "ASCE 7-22 + تقرير جيوتقني حسب IBC Chapter 18",
-    "conf": "v"
-  },
-  {
-    "id": "gulf-s1",
-    "code": "gulf",
-    "ch": "soil",
-    "t": "الكود ده بيغطي إيه",
-    "te": "SBC 303 and SBC 301",
-    "en": "In the Saudi code, soil and foundations sit in SBC 303 and loads in SBC 301, separate from the concrete code SBC 304.",
-    "ar": "في الكود السعودي التربة والأساسات في كود مستقل اسمه SBC 303، والأحمال في SBC 301، والخرسانة في SBC 304. يعني عندك تلات كودات للموضوع الواحد، وده بيطول المراجعة لو انت متعود على كود واحد شامل.",
-    "svg": "borehole",
-    "tips": ["SBC 301 مبني على ASCE 7، فلو انت فاهم ASCE 7 هتلاقي نفسك في البند بسرعة."],
-    "src": "SBC 303 (Soil and Foundations) + SBC 301 (Loads)",
-    "conf": "p"
-  },
-  {
-    "id": "gulf-s2",
-    "code": "gulf",
-    "ch": "soil",
-    "t": "التربة في الخليج",
-    "te": "Gulf soil conditions",
-    "en": "Gulf soils bring problems that rarely appear in Egypt: sabkha, gypsum and collapsing sands, high groundwater salinity, and settlement caused by groundwater extraction.",
-    "ar": "تربة الخليج فيها مشاكل مش بتظهر في مصر: السبخة، والجبس، والرمال الانهيارية (collapsible)، وملوحة المياه الجوفية العالية، وهبوط بسبب سحب المياه الجوفية من المدينة كلها مش من المبنى. التقرير الجيوتقني لازم يتعامل مع الحاجات دي بالاسم.",
-    "svg": "collapsible",
-    "tips": ["مبنى على سبخة بدون إحلال أو خوازيق بيهبط سنين. في الإمارات دي أشهر مشكلة في المباني القديمة على الساحل."],
-    "src": "SBC 303 + تقارير جيوتقنية خليجية (سبخة، جبس)",
-    "conf": "p"
-  },
-  {
-    "id": "gulf-s3",
-    "code": "gulf",
-    "ch": "soil",
-    "t": "الأساسات والخوازيق",
-    "te": "Foundations and piles",
-    "en": "Deep foundations are common in Gulf cities because the upper sand layers are weak; pile design follows SBC 304 and the geotechnical report, with load tests required on major projects.",
-    "ar": "الخوازيق شائعة جدًا في مدن الخليج لأن طبقات الرمل العليا ضعيفة أو انهيارية. تصميم الخازوق بيمشي على SBC 304 وتقرير التربة، والمشاريع الكبيرة بتعمل اختبار تحميل. الأساسات السطحية بتستخدم بس لما التربة تسمح فعلاً.",
-    "svg": "pile",
-    "tips": ["في دبي وأبوظبي الخازوق المحفور (bored pile) هو السائد، والدرافيل أقل بسبب الاهتزاز والمباني الملاصقة."],
-    "src": "SBC 304-18 Chapter 13 + SBC 303",
-    "conf": "v"
-  },
-  {
-    "id": "gulf-s4",
-    "code": "gulf",
-    "ch": "soil",
-    "t": "الرياح أهم من الزلازل",
-    "te": "Wind governs",
-    "en": "In most Gulf locations wind governs the lateral design over earthquake, and the Saudi code follows the ASCE 7 wind provisions with local hazard maps.",
-    "ar": "في أغلب مدن الخليج الرياح هي اللي بتحكم التصميم الجانبي، مش الزلازل. الكود السعودي ماشي على منهج ASCE 7 في الرياح بخرايط محلية. عشان كده في الخليج بتلاقي اهتمام أكبر بالواجهات والزجاج وتثبيت الكلادينج.",
-    "svg": "loads",
-    "tips": ["ضغط الرياح على الواجهات بيحدد تصميم الكلادينج والمثبتات، ومش بيظهر في تصميم الهيكل بس. مهندس الواجهات بيشتغل من نفس الكود."],
-    "src": "SBC 301 (Wind) + ASCE 7-22 Chapter 26–30",
-    "conf": "v"
-  },
-  {
-    "id": "gulf-s5",
-    "code": "gulf",
-    "ch": "soil",
-    "t": "المياه الجوفية والصب تحت الأرض",
-    "te": "Groundwater and basements",
-    "en": "High groundwater in Gulf coastal cities makes basement construction a watertightness problem as much as a structural one, and the design must resist uplift.",
-    "ar": "المياه الجوفية العالية في مدن الخليج الساحلية بتخلي القبو مشكلة عزل بقدر ما هي مشكلة إنشائية. لازم تصمم لمقاومة قوة الرفع (uplift) وتتحقق من الوزن الذاتي في مرحلة التنفيذ قبل ما المبنى يكتمل — وقتها الوزن أقل والرفع أخطر.",
-    "svg": "settlement",
-    "tips": ["قبو اتشطف بعد الصب في مرحلة الهيكل مش عيب تنفيذ بس — معناه إن حساب الرفع كان ناقص."],
-    "src": "SBC 303 (Groundwater) + SBC 304-18",
-    "conf": "v"
-  }
+ {
+  "id": "ecp-s1",
+  "code": "ecp",
+  "ch": "soil",
+  "t": "الكود ده بيغطي إيه",
+  "te": "Scope of ECP 202",
+  "en": "ECP 202 covers soil mechanics and the design and execution of foundations, published in parts from site investigation and lab testing to shallow and deep foundations and foundations under dynamic loads.",
+  "ar": "الكود المصري 202 بيغطي ميكانيكا التربة وتصميم وتنفيذ الأساسات، ونازل أجزاء: الجزء الأول دراسة الموقع، والتاني الاختبارات المعملية، وبعده الأساسات السطحية والعميقة، وجزء مخصوص للأساسات المعرضة للاهتزازات والأحمال الديناميكية.",
+  "svg": "borehole",
+  "tips": [
+   "الأحمال نفسها مش هنا — دي في الكود 201. يعني أساسك بيتصمم من كودين مع بعض."
+  ],
+  "src": "ECP 202-2001 — الأجزاء 202/1 إلى 202/6",
+  "conf": "p"
+ },
+ {
+  "id": "ecp-s2",
+  "code": "ecp",
+  "ch": "soil",
+  "t": "جسة التربة قبل أي تصميم",
+  "te": "Site investigation",
+  "en": "The code requires a site investigation before design: boreholes, sampling, in-situ tests and a geotechnical report that gives the bearing capacity and the expected settlement.",
+  "ar": "قبل أي تصميم لازم دراسة موقع: جسات، وعينات، واختبارات في الموقع، وتقرير جيوتقني بيطلع منه قدرة التحمل المتاحة والهبوط المتوقع ومنسوب المياه الجوفية. من غير التقرير ده المصمم بيبقى بيخمن.",
+  "svg": "borehole",
+  "tips": [
+   "مقاول بيبدأ حفر قبل تقرير التربة = مخاطرة بحساب صفر. في مصر كتير من مشاريع الأفراد بتشتغل بالتقدير، وده سبب شروخ الجيران."
+  ],
+  "src": "ECP 202-2001 — الجزء 202/1 (دراسة الموقع)",
+  "conf": "v"
+ },
+ {
+  "id": "ecp-s3",
+  "code": "ecp",
+  "ch": "soil",
+  "t": "الأساسات السطحية وعمق التأسيس",
+  "te": "Shallow foundations and founding depth",
+  "en": "Shallow foundations are isolated, combined, strip or raft. Design has two parts: the soil must be safe against bearing failure and settlement, and the foundation itself must resist bending, one-way shear and punching. The code sets a minimum founding depth of 0.8 m below the final ground level, less only in sound rock or for small temporary structures such as fences and guard rooms, and the depth is increased where volume change of the soil is expected.",
+  "ar": "الأساسات السطحية هي المنفصلة والمشتركة والشريطية واللبشة. والتصميم فيها جزئين: التربة لازم تكون آمنة ضد فشل التحمل والهبوط، والقاعدة نفسها تقاوم الانحناء والقص في اتجاه واحد والقص الثاقب. والكود بيحدد عمق تأسيس لا يقل عن 0.8 متر تحت منسوب الأرض النهائي، ويقل عن كده فقط في الصخر السليم أو للمباني الصغيرة المؤقتة زي الأسوار وغرف العراسة، ويزيد العمق لو متوقع تغير حجمي في التربة.",
+  "svg": "footing",
+  "tips": [
+   "أشهر خطأ في الموقع: قاعدة بدون خرسانة عادية نظافة، فيختلط الطمي بالخرسانة ويقل الغطاء."
+  ],
+  "src": "ECP 202-2001 — الجزء 3 (الأساسات الضحلة): 3/2/1 تعريفات و 3/2/6/1 العمق الأدنى للتأسيس (0.8 م)",
+  "conf": "v"
+ },
+ {
+  "id": "ecp-s4",
+  "code": "ecp",
+  "ch": "soil",
+  "t": "الأساسات العميقة",
+  "te": "Deep foundations",
+  "en": "Pile capacity is the sum of skin friction along the shaft and end bearing at the base, and it must be confirmed by a load test on a working pile or a test pile.",
+  "ar": "قدرة تحمل الخازوق = احتكاك الجلد على طول الساق + مقاومة القاعدة. الرقم النظري من التقرير الجيوتقني، والتأكيد من اختبار تحميل على خازوق اختباري أو خازوق شغال. الكود بيلزم باختبار قبل ما تعتمد الرقم.",
+  "svg": "pile",
+  "tips": [
+   "في مصر الخوازيق الدرافيل شائعة في الكباري والمباني العالية. لو المقاول بيقول «التربة حلوة» من غير اختبار، اطلب الاختبار."
+  ],
+  "src": "ECP 202-2001 — الأساسات العميقة واختبارات التحميل",
+  "conf": "v"
+ },
+ {
+  "id": "ecp-s5",
+  "code": "ecp",
+  "ch": "soil",
+  "t": "الأحمال وتوليفاتها",
+  "te": "Loads and combinations",
+  "en": "ECP 201 defines dead, live, wind and seismic loads and the combinations used in design, with separate chapters for wind and earthquake forces on buildings.",
+  "ar": "الكود 201 هو اللي بيحدد الأحمال الميتة والحية والرياح والزلازل وتوليفاتها. فيه فصل للرياح (فصل 7) وفصل للزلازل (فصل 8) مبني على يوروكود 8. أي رقم حمل في تصميمك لازم يترجع للكود ده، مش للتقدير.",
+  "svg": "loads",
+  "tips": [
+   "الحمل الحي للسلالم والبلكونات في الكود أعلى من الغرف. مقاول بيحسب كل حاجة 200 كجم/م² بيعمل خطر حقيقي في السلالم."
+  ],
+  "src": "ECP 201-2012 — الفصول 3 إلى 8",
+  "conf": "v"
+ },
+ {
+  "id": "ecp-s6",
+  "code": "ecp",
+  "ch": "soil",
+  "t": "الهبوط المسموح: الأرقام من الكود",
+  "te": "Allowable settlement",
+  "en": "Total settlement limits, Table 3-4: clayey soil 100-150 mm, sandy soil 70-100 mm, taking the larger value for larger or more rigid buildings. Differential settlement is limited by angular distortion, Table 3-5: 1/750 where machinery is sensitive, 1/600 for cracking of non-reinforced concrete frames, 1/500 for ordinary buildings that must show no wall cracks, 1/300 for framed buildings with visible cracks, 1/150 for large cracks in load-bearing masonry. For a preliminary estimate the differential settlement may be taken as 50% of the maximum total settlement.",
+  "ar": "حدود الهبوط الكلي في جدول 3-4: تربة طينية 100-150 مم، وتربة رملية 70-100 مم، وتؤخذ القيمة الأكبر للمباني الأكبر أو الأجسأ. والهبوط المتفاوت بيتحدد بزاوية الدوران في جدول 3-5: 1/750 لو فيه ماكينات حساسة، 1/600 لشروخ في إطارات خرسانة غير مسلحة، 1/500 للمنشآت العادية اللي المفروض ما يبقاش فيها شروخ في الحوائط، 1/300 لشروخ في حوائط مبانٍ هيكلية، 1/150 لشروخ كبيرة في حوائط حاملة. وفي التقدير المبدئي ممكن ناخد الهبوط المتفاوت 50% من أقصى هبوط كلي.",
+  "svg": "settlement",
+  "tips": [
+   "مبنى ملاصق لمبنى أقدم: هبوط الجار مش مسؤوليتك القانونية بس هو اللي بيوقعك في مشكلة. راجع التربة قبل الحفر."
+  ],
+  "src": "ECP 202-2001 — الجزء 3: 3/2/6/6 (أ) الهبوط الكلي وجدول 3-4، و(ب) الهبوط المتفاوت وجدول 3-5",
+  "conf": "v"
+ },
+ {
+  "id": "ecp-s7",
+  "code": "ecp",
+  "ch": "soil",
+  "t": "عوامل الأمان: التحمل والانزلاق والطفو",
+  "te": "Safety factors: bearing, sliding, uplift",
+  "en": "The code gives the safety factors by loading case: 1 permanent, 2 non-permanent, 3 rare. Against bearing failure Fb = Rb/R is 2.5, 2.0 and 1.8 (Table 3-3). Against sliding Fs = (Hs + Ep)/(Ea + H) is 1.5, 1.3 and 1.15 (Table 3-2), with Hs = Q tan delta + A c_w and delta = 2/3 phi. Against uplift the factor is 1.3, 1.2 and 1.10 (Table 3-1), increased by 0.2 when side friction is counted. Overturning is checked by keeping the resultant inside the core of the base.",
+  "ar": "الكود بيعطي عوامل الأمان حسب حالة التحميل: 1 دائم، 2 غير دائم، 3 نادر. ضد فشل التربة Fb = Rb/R: 2.5 و2.0 و1.8 (جدول 3-3). وضد الانزلاق Fs = (Hs + Ep)/(Ea + H): 1.5 و1.3 و1.15 (جدول 3-2)، مع Hs = Q tanδ + A·c_w و δ = 2/3 φ. وضد الطفو: 1.3 و1.2 و1.10 (جدول 3-1)، وتزيد 0.2 لو حسبت احتكاك الجوانب. والانقلاب بيتحقق منه ببقاء محصلة القوى داخل قلب مساحة القاعدة.",
+  "svg": "footing",
+  "tips": [
+   "عامل الأمان مش رقم واحد: الكود بيفرّق بين حالة التحميل الدائمة والنادرة، والحالة النادرة (زلزال مثلاً) بتاخد عامل أقل.",
+   "لو حسبت احتكاك جوانب القاعدة في مقاومة الطفو، الكود بيطلب زيادة 0.2 في عامل الأمان — كتير بيتنسى."
+  ],
+  "src": "ECP 202-2001 — الجزء 3: 3/2/6/2 الانقلاب، 3/2/6/3 الطفو وجدول 3-1، 3/2/6/4 الانزلاق وجدول 3-2، 3/2/6/5 فشل التربة وجدول 3-3",
+  "conf": "v"
+ },
+ {
+  "id": "us-s1",
+  "code": "us",
+  "ch": "soil",
+  "t": "الأحمال: ASCE 7",
+  "te": "Loads in ASCE 7",
+  "en": "ASCE 7-22 sets dead, live, wind, seismic and snow loads and the load combinations; the concrete or steel material code then designs the member for those effects.",
+  "ar": "ASCE 7-22 هو مصدر الأحمال في النظام الأمريكي: ميتة، حية، رياح، زلازل، ثلج، وتوليفاتها. بعد كده كود المادة (ACI للخرسانة أو AISC للحديد) بيصمم العضو على الأثر ده. الفصل بين الأحمال والمادة هو أهم فرق تنظيمي عن الكود المصري.",
+  "svg": "loads",
+  "tips": [
+   "في المشاريع الدولية اللي بتمشي على IBC، ASCE 7 هو اللي بيحدد فئة المخاطر الزلزالية، مش ACI."
+  ],
+  "src": "ASCE 7-22 — Chapters 1–4 (loads and combinations)",
+  "conf": "p"
+ },
+ {
+  "id": "us-s2",
+  "code": "us",
+  "ch": "soil",
+  "t": "تقرير جيوتقني إلزامي",
+  "te": "Geotechnical report",
+  "en": "The building code requires a geotechnical investigation for most structures, and the foundation design must follow its recommended bearing capacity and settlement limits.",
+  "ar": "الكود بيلزم بتقرير جيوتقني لمعظم المنشآت، وتصميم الأساسات لازم يمشي على قدرة التحمل وحدود الهبوط اللي التقرير بيوصي بيها. المهندس الإنشائي مش بيحدد قدرة تحمل التربة بنفسه.",
+  "svg": "borehole",
+  "tips": [
+   "SPT وCPT هما الاختبارين اللي هتشوفهم في أغلب التقارير الأمريكية. الرقم N مش قدرة تحمل، هو مؤشر بتتحول بعدين."
+  ],
+  "src": "IBC Chapter 18 + ASTM D1586 (SPT)",
+  "conf": "p"
+ },
+ {
+  "id": "us-s3",
+  "code": "us",
+  "ch": "soil",
+  "t": "تصميم القواعد",
+  "te": "Footing design",
+  "en": "ACI 318 Chapter 13 covers footings: the footing depth is set by one-way and two-way shear, then flexural steel is designed for the bending moments from soil pressure.",
+  "ar": "الفصل 13 في ACI 318 هو اللي بيحكم تصميم القواعد. العمق بيتحدد من القص في اتجاه واحد والقص الثاقب (punching)، وبعدين الحديد بيتصمم على عزوم ضغط التربة. القص الثاقب هو اللي بيحكم سمك القاعدة في أغلب الحالات.",
+  "svg": "footing",
+  "tips": [
+   "قاعدة سمكها قليل بتفشل قص ثاقب قبل ما تنحني — وده فشل مفاجئ بدون أي تحذير."
+  ],
+  "src": "ACI CODE-318-25 — Chapter 13 (Foundations)",
+  "conf": "p"
+ },
+ {
+  "id": "us-s4",
+  "code": "us",
+  "ch": "soil",
+  "t": "الخوازيق",
+  "te": "Deep foundations",
+  "en": "Pile design combines the structural capacity of the pile section with the geotechnical capacity from the soil report, and a static load test verifies the geotechnical number.",
+  "ar": "تصميم الخازوق بيجمع حاجتين: مقاومة المقطع الإنشائي (خرسانة وحديد) ومقاومة التربة (جلد + قاعدة) من تقرير التربة. اختبار التحميل الساكن هو اللي بيأكد رقم التربة، والكود بيلزم بيه في المشاريع الكبيرة.",
+  "svg": "pile",
+  "tips": [
+   "خازوق أطول مش دايمًا أقوى. في التربة الضعيفة العميقة، الجلد هو اللي بيشيل، وزيادة الطول بتزيد التكلفة بدون فايدة."
+  ],
+  "src": "IBC Chapter 18 + ACI 318 Chapter 13",
+  "conf": "v"
+ },
+ {
+  "id": "us-s5",
+  "code": "us",
+  "ch": "soil",
+  "t": "توليفات الأحمال",
+  "te": "Load combinations",
+  "en": "A basic strength combination is 1.2 dead plus 1.6 live, with separate combinations for wind and earthquake where the wind or seismic load is multiplied by its factor and combined with dead load.",
+  "ar": "أشهر توليفة مقاومة 1.2 ميت + 1.6 حي. الرياح والزلازل ليهم توليفات خاصة بيخش فيها الحمل الجانبي بمعامله مع الحمل الميت، ومعامل الحمل الميت بيقل لما يكون الحمل الجانبي هو اللي بيحكم (لأن وزن المبنى نفسه بيقاوم الانقلاب).",
+  "svg": "loads",
+  "tips": [
+   "الطالب بينسى إن معامل الحمل الميت بيتغير في توليفات الرياح والزلازل. الفرق بيوصل 10% في التصميم."
+  ],
+  "src": "ASCE 7-22 — Chapter 2 (combinations)",
+  "conf": "v"
+ },
+ {
+  "id": "us-s6",
+  "code": "us",
+  "ch": "soil",
+  "t": "الهبوط المسموح",
+  "te": "Settlement limits",
+  "en": "Settlement limits are set by the geotechnical engineer and the structural designer together: the structure's tolerance, not the soil alone, decides what settlement is acceptable.",
+  "ar": "حدود الهبوط بيتفق عليها مهندس التربة والمهندس الإنشائي مع بعض. اللي بيحدد الهبوط المقبول هو تحمل المنشأ نفسه للهبوط المتفاوت، مش التربة لوحدها. مبني حساس للتشقق بيحتاج حدود أضيق من مستودع.",
+  "svg": "settlement",
+  "tips": [
+   "في المشاريع الكبيرة بيتعمل تحليل هبوط متفاوت بين الأعمدة، مش رقم واحد للمبنى كله."
+  ],
+  "src": "ASCE 7-22 + تقرير جيوتقني حسب IBC Chapter 18",
+  "conf": "v"
+ },
+ {
+  "id": "gulf-s1",
+  "code": "gulf",
+  "ch": "soil",
+  "t": "الكود ده بيغطي إيه",
+  "te": "SBC 303 and SBC 301",
+  "en": "In the Saudi code, soil and foundations sit in SBC 303 and loads in SBC 301, separate from the concrete code SBC 304.",
+  "ar": "في الكود السعودي التربة والأساسات في كود مستقل اسمه SBC 303، والأحمال في SBC 301، والخرسانة في SBC 304. يعني عندك تلات كودات للموضوع الواحد، وده بيطول المراجعة لو انت متعود على كود واحد شامل.",
+  "svg": "borehole",
+  "tips": [
+   "SBC 301 مبني على ASCE 7، فلو انت فاهم ASCE 7 هتلاقي نفسك في البند بسرعة."
+  ],
+  "src": "SBC 303 (Soil and Foundations) + SBC 301 (Loads)",
+  "conf": "p"
+ },
+ {
+  "id": "gulf-s2",
+  "code": "gulf",
+  "ch": "soil",
+  "t": "التربة في الخليج",
+  "te": "Gulf soil conditions",
+  "en": "Gulf soils bring problems that rarely appear in Egypt: sabkha, gypsum and collapsing sands, high groundwater salinity, and settlement caused by groundwater extraction.",
+  "ar": "تربة الخليج فيها مشاكل مش بتظهر في مصر: السبخة، والجبس، والرمال الانهيارية (collapsible)، وملوحة المياه الجوفية العالية، وهبوط بسبب سحب المياه الجوفية من المدينة كلها مش من المبنى. التقرير الجيوتقني لازم يتعامل مع الحاجات دي بالاسم.",
+  "svg": "collapsible",
+  "tips": [
+   "مبنى على سبخة بدون إحلال أو خوازيق بيهبط سنين. في الإمارات دي أشهر مشكلة في المباني القديمة على الساحل."
+  ],
+  "src": "SBC 303 + تقارير جيوتقنية خليجية (سبخة، جبس)",
+  "conf": "p"
+ },
+ {
+  "id": "gulf-s3",
+  "code": "gulf",
+  "ch": "soil",
+  "t": "الأساسات والخوازيق",
+  "te": "Foundations and piles",
+  "en": "Deep foundations are common in Gulf cities because the upper sand layers are weak; pile design follows SBC 304 and the geotechnical report, with load tests required on major projects.",
+  "ar": "الخوازيق شائعة جدًا في مدن الخليج لأن طبقات الرمل العليا ضعيفة أو انهيارية. تصميم الخازوق بيمشي على SBC 304 وتقرير التربة، والمشاريع الكبيرة بتعمل اختبار تحميل. الأساسات السطحية بتستخدم بس لما التربة تسمح فعلاً.",
+  "svg": "pile",
+  "tips": [
+   "في دبي وأبوظبي الخازوق المحفور (bored pile) هو السائد، والدرافيل أقل بسبب الاهتزاز والمباني الملاصقة."
+  ],
+  "src": "SBC 304-18 Chapter 13 + SBC 303",
+  "conf": "v"
+ },
+ {
+  "id": "gulf-s4",
+  "code": "gulf",
+  "ch": "soil",
+  "t": "الرياح أهم من الزلازل",
+  "te": "Wind governs",
+  "en": "In most Gulf locations wind governs the lateral design over earthquake, and the Saudi code follows the ASCE 7 wind provisions with local hazard maps.",
+  "ar": "في أغلب مدن الخليج الرياح هي اللي بتحكم التصميم الجانبي، مش الزلازل. الكود السعودي ماشي على منهج ASCE 7 في الرياح بخرايط محلية. عشان كده في الخليج بتلاقي اهتمام أكبر بالواجهات والزجاج وتثبيت الكلادينج.",
+  "svg": "loads",
+  "tips": [
+   "ضغط الرياح على الواجهات بيحدد تصميم الكلادينج والمثبتات، ومش بيظهر في تصميم الهيكل بس. مهندس الواجهات بيشتغل من نفس الكود."
+  ],
+  "src": "SBC 301 (Wind) + ASCE 7-22 Chapter 26–30",
+  "conf": "v"
+ },
+ {
+  "id": "gulf-s5",
+  "code": "gulf",
+  "ch": "soil",
+  "t": "المياه الجوفية والصب تحت الأرض",
+  "te": "Groundwater and basements",
+  "en": "High groundwater in Gulf coastal cities makes basement construction a watertightness problem as much as a structural one, and the design must resist uplift.",
+  "ar": "المياه الجوفية العالية في مدن الخليج الساحلية بتخلي القبو مشكلة عزل بقدر ما هي مشكلة إنشائية. لازم تصمم لمقاومة قوة الرفع (uplift) وتتحقق من الوزن الذاتي في مرحلة التنفيذ قبل ما المبنى يكتمل — وقتها الوزن أقل والرفع أخطر.",
+  "svg": "settlement",
+  "tips": [
+   "قبو اتشطف بعد الصب في مرحلة الهيكل مش عيب تنفيذ بس — معناه إن حساب الرفع كان ناقص."
+  ],
+  "src": "SBC 303 (Groundwater) + SBC 304-18",
+  "conf": "v"
+ }
 ]
