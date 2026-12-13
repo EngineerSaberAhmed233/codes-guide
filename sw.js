@@ -1,6 +1,6 @@
 /* دليل الكودات الهندسية — service worker
    cache-first للـ app shell عشان التطبيق يفتح أوفلاين */
-var CACHE = 'codes-guide-v3-3';
+var CACHE = 'codes-guide-v3-4';
 var FILES = [
   './',
   './index.html',
@@ -27,6 +27,17 @@ self.addEventListener('activate', function (e) {
 
 self.addEventListener('fetch', function (e) {
   if (e.request.method !== 'GET') return;
+  /* التنقل (HTML) network-first: الزائر بياخد آخر نسخة منشورة، ولو مفيش نت بيرجع للكاش */
+  if (e.request.mode === 'navigate') {
+    e.respondWith(
+      fetch(e.request).then(function (res) {
+        var copy = res.clone();
+        caches.open(CACHE).then(function (c) { c.put(e.request, copy); });
+        return res;
+      }).catch(function () { return caches.match('./index.html').then(function (hit) { return hit || caches.match('./'); }); })
+    );
+    return;
+  }
   e.respondWith(
     caches.match(e.request).then(function (hit) {
       if (hit) return hit;
