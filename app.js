@@ -8,7 +8,7 @@
     { id: 'similar', label: 'المتشابه' }
   ];
   var CONF = { p: 'مبدأ عام', v: 'قيمة استرشادية', c: 'محتاج تأكيد' };
-  var state = { view: 'ecp', q: '', speaking: null };
+  var state = { view: 'ecp', ch: 'conc', q: '', speaking: null };
 
   var $tabs = document.getElementById('tabs');
   var $main = document.getElementById('main');
@@ -60,8 +60,10 @@
     var q = state.q.trim();
     if (q) {
       items = items.filter(function (i) {
-        return (i.t + ' ' + i.te + ' ' + i.en + ' ' + i.ar).indexOf(q) !== -1;
+        return (i.t + ' ' + i.te + ' ' + i.en + ' ' + i.ar + ' ' + i.src).indexOf(q) !== -1;
       });
+    } else {
+      items = items.filter(function (i) { return i.ch === state.ch; });
     }
     var head = '<section class="card codeHead"><h2>' + esc(c.full) + '</h2>' +
       '<p class="full">المراجع الرسمية اللي التطبيق بيبني عليها — راجع الإصدار المعتمد في مشروعك</p>' +
@@ -70,9 +72,10 @@
       }).join('') + '</ul></section>';
 
     var chips = '<div class="chips">' + D.chapters.map(function (ch) {
-      return '<span class="chip ' + (ch.ready ? 'on' : 'soon') + '">' + ch.icon + ' ' + esc(ch.ar) +
-        (ch.ready ? '' : ' · قريبًا') + '</span>';
+      return '<button type="button" class="chip ' + (ch.ready ? '' : 'soon') + (ch.id === state.ch && !q ? ' on' : '') + '" data-ch="' + ch.id + '"' + (ch.ready ? '' : ' disabled') + '>' + ch.icon + ' ' + esc(ch.ar) + '</button>';
     }).join('') + '</div>';
+
+    var cur = D.chapters.filter(function (x) { return x.id === state.ch; })[0] || D.chapters[0];
 
     var body = items.length
       ? items.map(function (it, k) { return itemHTML(it, k + 1); }).join('')
@@ -80,7 +83,7 @@
 
     $main.innerHTML = head + chips +
       '<input class="search" id="search" type="search" placeholder="ابحث في بنود ' + esc(c.name) + '…" value="' + esc(state.q) + '">' +
-      '<div class="note-top">المحور المفتوح في v1 هو <b>الخرسانة المسلحة</b> في التلات كودات (' + items.length + ' بند). باقي المحاور جاهزة في الهيكل ومحتاجة نفس التفصيل.</div>' +
+      '<div class="note-top">' + (q ? 'نتايج البحث في كل محاور ' + esc(c.name) + ' (' + items.length + ' بند)' : 'المحور المفتوح: <b>' + esc(cur.ar) + '</b> — ' + items.length + ' بند في ' + esc(c.name) + '. باقي المحاور موجودة في الشريط فوق.') + '</div>' +
       body;
     var s = document.getElementById('search');
     s.addEventListener('input', function () {
@@ -172,6 +175,8 @@
   });
 
   $main.addEventListener('click', function (e) {
+    var ch = e.target.closest('[data-ch]');
+    if (ch) { state.ch = ch.getAttribute('data-ch'); state.q = ''; codeView(state.view); return; }
     var a = e.target.closest('[data-speak]');
     if (a) { readItem(a.getAttribute('data-speak'), false, a); return; }
     var b = e.target.closest('[data-speak-ar]');

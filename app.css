@@ -47,9 +47,10 @@ h1{font-size:17px;font-weight:700;letter-spacing:0}
 /* chapters */
 .chips{display:flex;gap:8px;overflow-x:auto;padding:2px 0 10px;scrollbar-width:none}
 .chips::-webkit-scrollbar{display:none}
-.chip{flex:0 0 auto;border:1px dashed var(--line);border-radius:8px;padding:7px 12px;font-size:12.5px;color:var(--ink2);background:#fbfaf8;white-space:nowrap}
+.chip{flex:0 0 auto;cursor:pointer;font-family:inherit;border:1px dashed var(--line);border-radius:8px;padding:7px 12px;font-size:12.5px;color:var(--ink2);background:#fbfaf8;white-space:nowrap}
 .chip.on{border:1px solid var(--acc);color:var(--acc);background:var(--acc-soft);font-weight:600}
-.chip.soon{opacity:.62}
+.chip.soon{opacity:.55;cursor:default}
+.chip.on{font-weight:600}
 
 /* search */
 .search{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:10px;font-size:14px;background:#fff;margin-bottom:12px}
